@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GeoGuessr Tournament Manager</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap-grid.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="css/output.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .main-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 1000;
+
+            height: 64px;
+
+            background: rgba(8, 8, 8, 0.95);
+
+            backdrop-filter: blur(12px);
+
+            border-bottom: 1px solid rgba(230, 48, 48, 0.2);
+
+            box-shadow: none;
+
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            height: 64px;
+
+            margin: 0 auto;
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                135deg,
+                #e63030,
+                #991b1b
+            );
+
+            border-radius: 8px;
+
+            color: white;
+
+            box-shadow:
+                0 0 12px rgba(230, 48, 48, 0.4);
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 900;
+
+            color: #f0f0f0;
+
+            letter-spacing: 0.05em;
+
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: #e63030;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+
+            padding: 8px 16px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            text-decoration: none;
+
+            letter-spacing: 0.03em;
+
+            text-transform: uppercase;
+
+            color: #a0a0a0;
+
+            border-bottom: 2px solid transparent;
+
+            transition: all 0.3s ease;
+        }
+
+        .nav-link i {
+            margin-right: 6px;
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .nav-link:hover {
+            color: #e63030;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .nav-link.active {
+            color: #e63030;
+
+            background: rgba(230, 48, 48, 0.08);
+
+            border-bottom-color: #e63030;
+
+            box-shadow:
+                0 4px 15px rgba(230, 48, 48, 0.12);
+        }
+
+        /* =========================
+           DISCORD BUTTON
+        ========================= */
+
+        .discord-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 18px;
+
+            background: linear-gradient(
+                135deg,
+                #e63030,
+                #b91c1c
+            );
+
+            color: white;
+
+            border-radius: 100px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            text-decoration: none;
+
+            letter-spacing: 0.05em;
+
+            text-transform: uppercase;
+
+            box-shadow:
+                0 0 12px rgba(230, 48, 48, 0.3);
+
+            transition: all 0.2s ease;
+        }
+
+        .discord-button:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 0 20px rgba(230, 48, 48, 0.5);
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main-content {
+            padding-top: 64px;
+
+            min-height: 100vh;
+        }
+
+        .hero {
+            min-height: 500px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 80px 24px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(230, 48, 48, 0.12),
+                    transparent 60%
+                ),
+
+                linear-gradient(
+                    180deg,
+                    #210000 0%,
+                    #080808 80%
+                );
+        }
+
+        .hero-content {
+            max-width: 1000px;
+        }
+
+        .topic-label {
+            display: inline-block;
+
+            margin-bottom: 20px;
+
+            padding: 8px 18px;
+
+            border: 1px solid rgba(230, 48, 48, 0.4);
+
+            border-radius: 100px;
+
+            color: #e63030;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            margin: 0;
+
+            font-size: clamp(
+                42px,
+                7vw,
+                90px
+            );
+
+            line-height: 0.95;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            letter-spacing: -0.03em;
+
+            color: #f0f0f0;
+        }
+
+        .hero-title span {
+            color: #e63030;
+        }
+
+        .hero-description {
+            margin-top: 24px;
+
+            color: #888;
+
+            font-size: 16px;
+
+            letter-spacing: 0.08em;
+
+            text-transform: uppercase;
+        }
+
+        /* =========================
+           TOPIC SECTION
+        ========================= */
+
+        .topic-section {
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 70px 24px;
+        }
+
+        .section-title {
+            margin: 0 0 10px;
+
+            font-size: 32px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+
+            background: #e63030;
+
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .card {
+            padding: 30px;
+
+            min-height: 180px;
+
+            background: #111;
+
+            border: 1px solid rgba(255, 255, 255, 0.06);
+
+            border-radius: 14px;
+
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(230, 48, 48, 0.4);
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.4);
+        }
+
+        .card-icon {
+            color: #e63030;
+
+            font-size: 24px;
+
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+
+            font-size: 20px;
+
+            text-transform: uppercase;
+        }
+
+        .card p {
+            margin: 0;
+
+            color: #888;
+
+            line-height: 1.6;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        .mobile-menu-button {
+            display: none;
+
+            background: none;
+
+            border: none;
+
+            color: white;
+
+            font-size: 22px;
+
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+
+            .nav-menu,
+            .discord-button-container {
+                display: none;
+            }
+
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar-container {
+                padding: 0 16px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .topic-section {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="main-navbar">
+
+        <div class="navbar-container">
+
+            <!-- LOGO -->
+
+            <a href="/" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+
+                <div class="logo-text">
+                    YOUR<span>TOPIC</span>
+                </div>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="nav-menu">
+
+                <!-- เปลี่ยนชื่อ Topic ตรงนี้ -->
+
+                <a href="/" class="nav-link active">
+                    <i class="fas fa-house"></i>
+                    HOME
+                </a>
+
+                <a href="/overview" class="nav-link">
+                    <i class="fas fa-layer-group"></i>
+                    OVERVIEW
+                </a>
+
+                <a href="/matches" class="nav-link">
+                    <i class="fas fa-gamepad"></i>
+                    MATCHES
+                </a>
+
+                <a href="/ranking" class="nav-link">
+                    <i class="fas fa-trophy"></i>
+                    RANKING
+                </a>
+
+                <a href="/rules" class="nav-link">
+                    <i class="fas fa-book"></i>
+                    RULES
+                </a>
+
+                <a href="/about" class="nav-link">
+                    <i class="fas fa-circle-info"></i>
+                    ABOUT
+                </a>
+
+            </div>
+
+
+            <!-- DISCORD -->
+
+            <div class="discord-button-container">
+
+                <a
+                    href="https://discord.gg/25zZC7VuZr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="discord-button"
+                >
+
+                    <i class="fab fa-discord"></i>
+
+                    DISCORD
+
+                </a>
+
+            </div>
+
+
+            <!-- MOBILE -->
+
+            <button class="mobile-menu-button">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <main class="main-content">
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <!-- TOPIC -->
+
+                <div class="topic-label">
+
+                    <i class="fas fa-filter"></i>
+
+                    YOUR TOPIC
+
+                </div>
+
+
+                <!-- MAIN TITLE -->
+
+                <h1 class="hero-title">
+
+                    YOUR
+                    <span>TOURNAMENT</span>
+
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                <p class="hero-description">
+
+                    Your description goes here
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TOPIC
+        ========================= -->
+
+        <section class="topic-section">
+
+            <h2 class="section-title">
+                YOUR TOPICS
+            </h2>
+
+            <div class="section-line"></div>
+
+
+            <div class="cards">
+
+
+                <!-- CARD 1 -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+
+                    <h3>
+                        Topic 1
+                    </h3>
+
+                    <p>
+                        Description for your first topic.
+                    </p>
+
+                </div>
+
+
+                <!-- CARD 2 -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+
+                    <h3>
+                        Topic 2
+                    </h3>
+
+                    <p>
+                        Description for your second topic.
+                    </p>
+
+                </div>
+
+
+                <!-- CARD 3 -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        <i class="fas fa-map"></i>
+                    </div>
+
+                    <h3>
+                        Topic 3
+                    </h3>
+
+                    <p>
+                        Description for your third topic.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+body {
+    background: #06152e !important;
+    color: white !important;
+}
+
+
+* {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .main-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 1000;
+
+            height: 64px;
+
+            background: rgba(8, 8, 8, 0.95);
+
+            backdrop-filter: blur(12px);
+
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+
+            box-shadow: none;
+
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            height: 64px;
+
+            margin: 0 auto;
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                135deg,
+                #3b82f6,
+                #1d4ed8
+            );
+
+            border-radius: 8px;
+
+            color: white;
+
+            box-shadow:
+                0 0 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 900;
+
+            color: #f0f0f0;
+
+            letter-spacing: 0.05em;
+
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: #3b82f6;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+
+            padding: 8px 16px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            text-decoration: none;
+
+            letter-spacing: 0.03em;
+
+            text-transform: uppercase;
+
+            color: #a0a0a0;
+
+            border-bottom: 2px solid transparent;
+
+            transition: all 0.3s ease;
+        }
+
+        .nav-link i {
+            margin-right: 6px;
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .nav-link:hover {
+            color: #3b82f6;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .nav-link.active {
+            color: #3b82f6;
+
+            background: rgba(59, 130, 246, 0.08);
+
+            border-bottom-color: #3b82f6;
+
+            box-shadow:
+                0 4px 15px rgba(59, 130, 246, 0.12);
+        }
+
+        /* =========================
+           DISCORD BUTTON
+        ========================= */
+
+        .discord-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 18px;
+
+            background: linear-gradient(
+                135deg,
+                #3b82f6,
+                #2563eb
+            );
+
+            color: white;
+
+            border-radius: 100px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            text-decoration: none;
+
+            letter-spacing: 0.05em;
+
+            text-transform: uppercase;
+
+            box-shadow:
+                0 0 12px rgba(59, 130, 246, 0.3);
+
+            transition: all 0.2s ease;
+        }
+
+        .discord-button:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Format - GeoGuessr Tournament Manager</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/bootstrap-grid.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/output.css"
+    >
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #080808;
+            color: #f0f0f0;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .main-navbar {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 1000;
+
+            height: 64px;
+
+            background: rgba(8, 8, 8, 0.95);
+
+            backdrop-filter: blur(12px);
+
+            border-bottom:
+                1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .navbar-container {
+
+            max-width: 1400px;
+
+            height: 64px;
+
+            margin: 0 auto;
+
+            padding: 0 24px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            text-decoration: none;
+        }
+
+        .logo-icon {
+
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #1d4ed8
+                );
+
+            border-radius: 8px;
+
+            color: white;
+
+            box-shadow:
+                0 0 12px
+                rgba(59, 130, 246, 0.4);
+        }
+
+        .logo-text {
+
+            font-size: 18px;
+
+            font-weight: 900;
+
+            color: #f0f0f0;
+
+            letter-spacing: 0.05em;
+
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+
+            color: #3b82f6;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .nav-menu {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 4px;
+        }
+
+        .nav-link {
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 8px 16px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            letter-spacing: 0.03em;
+
+            text-transform: uppercase;
+
+            color: #a0a0a0;
+
+            border-bottom:
+                2px solid transparent;
+
+            transition:
+                all 0.3s ease;
+        }
+
+        .nav-link i {
+
+            margin-right: 6px;
+
+            font-size: 11px;
+
+            opacity: 0.7;
+        }
+
+        .nav-link:hover {
+
+            color: #3b82f6;
+
+            background:
+                rgba(255,255,255,0.02);
+        }
+
+        .nav-link.active {
+
+            color: #3b82f6;
+
+            background:
+                rgba(59,130,246,0.08);
+
+            border-bottom-color:
+                #3b82f6;
+
+            box-shadow:
+                0 4px 15px
+                rgba(59,130,246,0.12);
+        }
+
+        /* =========================
+           DISCORD
+        ========================= */
+
+        .discord-button {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #2563eb
+                );
+
+            color: white;
+
+            border-radius: 100px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            letter-spacing: 0.05em;
+
+            text-transform: uppercase;
+
+            box-shadow:
+                0 0 12px
+                rgba(59,130,246,0.3);
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+
+            min-height: 100vh;
+
+            padding-top: 64px;
+
+            background:
+
+                radial-gradient(
+                    circle at top center,
+                    rgba(59,130,246,0.12),
+                    transparent 45%
+                ),
+
+                #080808;
+        }
+
+        .container {
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+            padding: 60px 24px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .page-header {
+
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+        .page-label {
+
+            display: inline-block;
+
+            padding: 7px 18px;
+
+            margin-bottom: 16px;
+
+            border:
+                1px solid
+                rgba(59,130,246,0.4);
+
+            border-radius: 100px;
+
+            color: #3b82f6;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+        }
+
+        .page-title {
+
+            margin: 0;
+
+            font-size:
+                clamp(40px, 6vw, 70px);
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            letter-spacing: -0.03em;
+        }
+
+        .page-title span {
+
+            color: #3b82f6;
+        }
+
+        .page-description {
+
+            margin-top: 16px;
+
+            color: #777;
+
+            font-size: 15px;
+        }
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .format-card {
+
+            background: #111;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.07);
+
+            border-radius: 16px;
+
+            padding: 32px;
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+
+            margin: 0 0 25px;
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+        .section-title i {
+
+            color: #3b82f6;
+
+            margin-right: 8px;
+        }
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+        .form-group.full {
+
+            grid-column: 1 / -1;
+        }
+
+        label {
+
+            color: #bbb;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.05em;
+        }
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            background: #181818;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            border-radius: 8px;
+
+            color: white;
+
+            outline: none;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(59,130,246,0.1);
+        }
+
+        textarea {
+
+            min-height: 100px;
+
+            resize: vertical;
+        }
+
+        /* =========================
+           FORMAT TYPE
+        ========================= */
+
+        .format-options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 30px;
+        }
+
+        .format-option {
+
+            position: relative;
+        }
+
+        .format-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+        .format-option label {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            min-height: 130px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            background: #181818;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            border-radius: 12px;
+
+            transition: 0.2s;
+        }
+
+        .format-option label i {
+
+            font-size: 25px;
+
+            color: #777;
+        }
+
+        .format-option input:checked + label {
+
+            border-color: #3b82f6;
+
+            background:
+                rgba(59,130,246,0.08);
+
+            box-shadow:
+                0 0 20px
+                rgba(59,130,246,0.08);
+        }
+
+        .format-option input:checked + label i {
+
+            color: #3b82f6;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .actions {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 12px;
+
+            padding-top: 25px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.06);
+        }
+
+        .button {
+
+            padding: 12px 22px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            border: none;
+        }
+
+        .button-cancel {
+
+            color: #aaa;
+
+            background: #222;
+        }
+
+        .button-create {
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #2563eb
+                );
+
+            box-shadow:
+                0 0 15px
+                rgba(59,130,246,0.25);
+        }
+
+        .button-create:hover {
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 0 25px
+                rgba(59,130,246,0.4);
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .nav-menu,
+            .discord-button {
+
+                display: none;
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+
+                grid-column: auto;
+            }
+
+            .format-options {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="main-navbar">
+
+        <div class="navbar-container">
+
+            <a href="../index.html" class="logo">
+
+                <div class="logo-icon">
+
+                    <i class="fas fa-globe"></i>
+
+                </div>
+
+                <div class="logo-text">
+
+                    GEOGUESSR<span> TOUR MANAGER</span>
+
+                </div>
+
+            </a>
+
+
+            <div class="nav-menu">
+
+        <a href="../index.html" class="nav-link">
+            <i class="fas fa-house"></i>
+            HOME
+        </a>
+
+        <a href="overview.html" class="nav-link">
+            <i class="fas fa-layer-group"></i>
+            OVERVIEW
+        </a>
+
+        <a href="create_format.html" class="nav-link active">
+            <i class="fas fa-gamepad"></i>
+            CREATE FORMAT
+        </a>
+
+        <a href="ranking.html" class="nav-link">
+            <i class="fas fa-trophy"></i>
+            RANKING
+        </a>
+
+        <a href="rules.html" class="nav-link">
+            <i class="fas fa-book"></i>
+            RULES
+        </a>
+
+        <a href="how-to-use.html" class="nav-link">
+            <i class="fas fa-circle-info"></i>
+            HOW TO USE
+        </a>
+
+    </div>
+
+            <a
+                href="https://discord.gg/25zZC7VuZr"
+                target="_blank"
+                class="discord-button"
+            >
+
+                <i class="fab fa-discord"></i>
+
+                DISCORD
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         PAGE
+    ========================= -->
+
+    <main class="page">
+
+        <div class="container">
+
+
+            <!-- HEADER -->
+
+            <header class="page-header">
+
+                <div class="page-label">
+
+                    <i class="fas fa-gamepad"></i>
+
+                    Tournament Manager
+
+                </div>
+
+
+                <h1 class="page-title">
+
+                    CREATE
+                    <span>FORMAT</span>
+
+                </h1>
+
+
+                <p class="page-description">
+
+                    Create your own GeoGuessr tournament format
+
+                </p>
+
+            </header>
+
+
+            <!-- FORM -->
+
+            <section class="format-card">
+
+
+                <h2 class="section-title">
+
+                    <i class="fas fa-sliders"></i>
+
+                    Tournament Settings
+
+                </h2>
+
+
+                <div class="form-grid">
+
+
+                    <!-- Tournament Name -->
+
+                    <div class="form-group full">
+
+                        <label for="tournamentName">
+
+                            Tournament Name
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tournamentName"
+                            placeholder="Enter tournament name"
+                        >
+
+                    </div>
+
+
+                    <!-- Player Count -->
+
+                    <div class="form-group">
+
+                        <label for="players">
+
+                            Number of Players
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="players"
+                            min="2"
+                            value="8"
+                        >
+
+                    </div>
+
+
+                    <!-- Rounds -->
+
+                    <div class="form-group">
+
+                        <label for="rounds">
+
+                            Number of Rounds
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="rounds"
+                            min="1"
+                            value="3"
+                        >
+
+                    </div>
+
+
+                    <!-- Map -->
+
+                    <div class="form-group">
+
+                        <label for="map">
+
+                            Map
+
+                        </label>
+
+                        <select id="map">
+
+                            <option value="world">
+                                A Community World
+                            </option>
+
+                            <option value="official">
+                                World
+                            </option>
+
+                            <option value="thailand">
+                                Thailand
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Time -->
+
+                    <div class="form-group">
+
+                        <label for="time">
+
+                            Time Limit
+
+                        </label>
+
+                        <select id="time">
+
+                            <option value="60">
+                                60 Seconds
+                            </option>
+
+                            <option value="120">
+                                2 Minutes
+                            </option>
+
+                            <option value="180">
+                                3 Minutes
+                            </option>
+
+                            <option value="300">
+                                5 Minutes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Description -->
+
+                    <div class="form-group full">
+
+                        <label for="description">
+
+                            Description
+
+                        </label>
+
+                        <textarea
+                            id="description"
+                            placeholder="Tournament description..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORMAT TYPE -->
+
+                <h2 class="section-title">
+
+                    <i class="fas fa-sitemap"></i>
+
+                    Format Type
+
+                </h2>
+
+
+                <div class="format-options">
+
+
+                    <div class="format-option">
+
+                        <!-- League -->
+                        <input
+                            type="radio"
+                            name="format"
+                            id="league"
+                            value="league"
+                            checked
+                                >
+
+                        <label for="league">
+                            <i class="fas fa-user"></i>
+                             League
+                            </label>
+
+                    </div>
+
+
+                    <div class="format-option">
+
+                        <input
+                            type="radio"
+                            name="format"
+                            id="single"
+                            value="single"
+                            checked
+                        >
+
+                        <label for="single">
+
+                            <i class="fas fa-user"></i>
+
+                            Single Elimination
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="format-option">
+
+                        <input
+                            type="radio"
+                            name="format"
+                            id="double"
+                            value="double"
+                        >
+
+                        <label for="double">
+
+                            <i class="fas fa-code-branch"></i>
+
+                            Double Elimination
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="format-option">
+
+                        <input
+                            type="radio"
+                            name="format"
+                            id="group"
+                            value="group"
+                        >
+
+                        <label for="group">
+
+                            <i class="fas fa-users"></i>
+
+                            Swiss Stage
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="actions">
+
+                    <a
+                        href="index.html"
+                        class="button button-cancel"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        class="button button-create"
+                        onclick="createFormat()"
+                    >
+
+                        <i class="fas fa-plus"></i>
+
+                        Create Format
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function createFormat() {
+
+            const name =
+                document.getElementById(
+                    "tournamentName"
+                ).value;
+
+            const players =
+                document.getElementById(
+                    "players"
+                ).value;
+
+            const rounds =
+                document.getElementById(
+                    "rounds"
+                ).value;
+
+            const map =
+                document.getElementById(
+                    "map"
+                ).value;
+
+            const time =
+                document.getElementById(
+                    "time"
+                ).value;
+
+            const description =
+                document.getElementById(
+                    "description"
+                ).value;
+
+            const format =
+                document.querySelector(
+                    'input[name="format"]:checked'
+                ).value;
+
+
+            if (!name.trim()) {
+
+                alert(
+                    "Please enter tournament name."
+                );
+
+                return;
+            }
+
+
+            const tournament = {
+
+                name: name,
+
+                players:
+                    Number(players),
+
+                rounds:
+                    Number(rounds),
+
+                map: map,
+
+                timeLimit:
+                    Number(time),
+
+                description:
+                    description,
+
+                format: format
+
+            };
+
+
+            console.log(
+                "Tournament Format:",
+                tournament
+            );
+
+
+            alert(
+                "Tournament format created!"
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
